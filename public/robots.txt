@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aaryandeveloper.github.io/aryan-portfolio/sitemap.xml
