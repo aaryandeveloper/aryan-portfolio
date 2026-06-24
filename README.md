@@ -199,6 +199,6 @@ This project is licensed under the [MIT License](./LICENSE).
 
 <div align="center">
 
-Built with precision in Delhi NCR · © 2025 Aryan Bhatt
+Built with precision in India · © 2026 Aryan Bhatt
 
 </div>
