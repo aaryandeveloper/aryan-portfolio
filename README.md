@@ -191,7 +191,7 @@ This project is licensed under the [MIT License](./LICENSE).
 
 **Aryan Bhatt** — Senior Software Engineer
 
-- Email: [aryan@example.com](mailto:aryan@example.com)
+- Email: [aryanbhatt5300@gmail.com](mailto:aryanbhatt5300@gmail.com)
 - LinkedIn: [linkedin.com/in/aryan-bhatt](https://linkedin.com/in/aryan-bhatt)
 - GitHub: [github.com/aaryandeveloper](https://github.com/aaryandeveloper)
 

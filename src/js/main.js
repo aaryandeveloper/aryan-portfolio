@@ -489,7 +489,7 @@ function initContactForm() {
   const form = document.getElementById('contact-form');
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
-    const email = 'aryan@example.com';
+    const email = 'aryanbhatt5300@gmail.com';
     const subjectInput = form.querySelector('input[name="subject"]');
     const messageInput = form.querySelector('textarea[name="message"]');
     const subject = subjectInput instanceof HTMLInputElement ? subjectInput.value : 'Portfolio Inquiry';
