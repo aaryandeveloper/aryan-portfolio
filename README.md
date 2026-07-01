@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-cyan.svg)](./LICENSE)
 [![Vite](https://img.shields.io/badge/Built%20with-Vite-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Deploy](https://img.shields.io/badge/Deploy-Vercel%20%7C%20GitHub%20Pages-black)](https://vercel.com)
+[![Deploy](https://img.shields.io/badge/Deploy-GitHub%20Pages-blue)](https://pages.github.com/)
 
 [Live Demo](#deployment) · [Features](#features) · [Setup](#getting-started) · [Contact](#contact)
 
@@ -52,7 +52,7 @@ A production-ready, single-page portfolio showcasing **7+ years** of experience 
 | Build | Vite 6, ESLint 9 |
 | Frontend | HTML5, CSS3, Vanilla JavaScript |
 | Fonts | Space Grotesk, Inter, JetBrains Mono |
-| Deploy | Vercel, GitHub Pages |
+| Deploy | GitHub Pages |
 | SEO | sitemap.xml, robots.txt, Schema.org JSON-LD |
 
 ## Getting Started
@@ -122,21 +122,18 @@ aryan-portfolio/
 
 ## Deployment
 
-### Vercel (Recommended)
-
-1. Push this repo to GitHub
-2. Import the project at [vercel.com/new](https://vercel.com/new)
-3. Vercel auto-detects Vite — click **Deploy**
-4. Set custom domain in Vercel dashboard (optional)
-
-Or deploy via CLI:
-
-```bash
-npm i -g vercel
-vercel --prod
-```
-
 ### GitHub Pages
+
+1. Push to `main` branch on GitHub
+2. Go to **Settings → Pages → Build and deployment**
+3. Set source to **GitHub Actions**
+4. The workflow in `.github/workflows/deploy.yml` builds and deploys automatically
+
+**Live URL:** `https://<username>.github.io/<repo-name>/`
+
+> Update `canonical`, `og:url`, and `sitemap.xml` URLs if your repo name differs from `aryan-portfolio`.
+
+### Environment Variables
 
 1. Push to `main` branch on GitHub
 2. Go to **Settings → Pages → Build and deployment**
