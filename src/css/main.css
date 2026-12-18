@@ -915,6 +915,23 @@ body > footer {
     grid-template-columns: 38% 1fr;
   }
 }
+
+#project-list > [hidden],
+#project-toggle[hidden] {
+  display: none;
+}
+#project-toggle {
+  display: flex;
+  margin: 2rem auto 0;
+}
+#project-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #project-toggle svg {
+    transition: transform 0.28s ease;
+  }
+}
 /* Fixed contact shortcut */
 html {
   scroll-padding-bottom: 92px;

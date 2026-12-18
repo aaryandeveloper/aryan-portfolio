@@ -602,7 +602,7 @@ $ echo "7 years. 176 projects. Let's build."
             Projects That Ship Results
           </h2>
         </div>
-        <div class="showcase">
+        <div class="showcase" id="project-list">
           <article class="project-card featured reveal">
             <div class="drawing">
               <svg
@@ -1201,8 +1201,28 @@ $ echo "7 years. 176 projects. Let's build."
             </div>
           </article>
         </div>
+        <button
+          type="button"
+          class="btn"
+          id="project-toggle"
+          hidden
+          aria-expanded="false"
+          aria-controls="project-list"
+        >
+          <span>View All Projects</span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 9l7 7 7-7" />
+          </svg>
+        </button>
       </section>
-
       <section id="experience" aria-labelledby="experience-heading">
         <div class="section-eyebrow">/ EXPERIENCE</div>
         <h2 class="section-title reveal" id="experience-heading">

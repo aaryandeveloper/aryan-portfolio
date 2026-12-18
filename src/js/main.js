@@ -44,6 +44,39 @@ theme.onclick = () => {
     /* Storage is optional. */
   }
 };
+function setupProjectList() {
+  const grid = find(".showcase");
+  const extra = Array.from(grid.children).slice(6);
+  if (!extra.length) return;
+
+  const toggle = find("#project-toggle");
+  const first = extra[0];
+  first.tabIndex = -1;
+  function setExpanded(expanded) {
+    for (const card of extra) card.hidden = !expanded;
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.querySelector("span").textContent = expanded
+      ? "Show Less"
+      : "View All Projects";
+  }
+
+  setExpanded(false);
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    const expanding = toggle.getAttribute("aria-expanded") === "false";
+    setExpanded(expanding);
+    // Keep keyboard focus at the boundary when the button moves down the page.
+    const target = expanding ? first : toggle;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({
+      block: expanding ? "start" : "center",
+      behavior: expanding ? "auto" : "instant",
+    });
+    updateScroll();
+  });
+}
+setupProjectList();
+
 let active = -1;
 function updateScroll() {
   const distance = root.scrollHeight - innerHeight;
