@@ -34,7 +34,7 @@ The service receives the name, email, subject and message. Review its privacy an
 ## Maintenance
 
 - **index.html** contains the navigation, personal details, section content, social links, form and SEO graph. Edit the hero, About, statistics, timeline and metadata together. Keep unique section IDs. Update header links if IDs change.
-- **Projects** live in #projects. Duplicate a project-card article, change its number, category, title, description, tags and escaped snippet. Add demo or repository anchors only for verified destinations. Use rel="noopener noreferrer" for new tabs.
+- **Projects** live in #projects. Duplicate a project-card article, change its number, category, title, description, tags, illustration paths, visit URL and accessible label. Add demo or repository anchors only for verified destinations. Use rel="noopener noreferrer" for new tabs.
 - **Résumé** was absent. To add one, put an approved PDF in public/resume.pdf and add `<a class="btn outline" href="./resume.pdf" download>Download résumé</a>` to .actions. Replace that file to update it.
 - **Social profiles** occur in .socials, #contact, the footer and Person.sameAs. Update all relevant occurrences.
 - **src/css/main.css** defines the palette at :root, dark overrides, spacing and breakpoints. The near-black surface mixes charcoal with black. The hero description mixes body grey with white. Red shadows use transparency. Illustration shading uses neutral and red tonal variations. Check contrast in both themes after edits.

@@ -422,7 +422,6 @@ h3,
 }
 .about-grid,
 .skill-cards-grid,
-.projects-grid,
 .services-grid,
 .testimonials-grid,
 .contact-wrapper {
@@ -507,11 +506,7 @@ blockquote {
 .project-tags {
   margin-bottom: 1.5rem;
 }
-.project-card details {
-  margin-top: auto;
-  border-top: 1px solid var(--line);
-  padding-top: 0.75rem;
-}
+
 summary {
   min-height: 44px;
   font-size: 0.9rem;
@@ -648,7 +643,6 @@ body > footer {
   }
   .about-grid,
   .skill-cards-grid,
-  .projects-grid,
   .services-grid,
   .contact-wrapper {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -914,6 +908,13 @@ body > footer {
   }
 }
 
+@media (min-width: 1050px) {
+  .showcase .featured:last-child:nth-child(3n + 1) {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 38% 1fr;
+  }
+}
 /* Fixed contact shortcut */
 html {
   scroll-padding-bottom: 92px;
