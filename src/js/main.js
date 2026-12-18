@@ -1,3 +1,4 @@
+import { setupMotion } from "./motion.js";
 const root = document.documentElement;
 const find = (selector) => document.querySelector(selector);
 const menu = find("#menu");
@@ -142,3 +143,5 @@ form.addEventListener("submit", async (event) => {
     fields.forEach((field) => (field.readOnly = false));
   }
 });
+
+setupMotion();

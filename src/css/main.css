@@ -39,7 +39,6 @@
 :root.dark,
 #skills,
 #contact,
-.timeline-commits,
 .terminal {
   --paper: var(--night);
   --ink: white;
@@ -137,7 +136,6 @@ body > footer,
 .actions,
 .contact-item,
 .testimonial-author,
-.git-bar,
 summary,
 .socials small {
   display: flex;
@@ -349,7 +347,7 @@ button:not(.btn):hover,
 .footer-links a:hover {
   color: var(--brand-red);
 }
-#hero img {
+.machine {
   width: 100%;
   max-width: 550px;
   height: auto;
@@ -390,7 +388,6 @@ section:not(#hero, #stats) {
 }
 .section-eyebrow,
 .project-num,
-.commit-hash,
 .testimonial-quote {
   color: var(--accent);
 }
@@ -437,7 +434,6 @@ h3,
 .project-card,
 .service-card,
 blockquote,
-.timeline-commits,
 .terminal {
   padding: clamp(1.25rem, 2.3vw, 2rem);
   border: 1px solid var(--line);
@@ -536,8 +532,7 @@ pre {
     0.92rem/1.6 Consolas,
     monospace;
 }
-.terminal,
-.timeline-commits {
+.terminal {
   background: black;
   color: white;
   margin: 2rem 0;
@@ -560,27 +555,6 @@ pre {
   font-weight: 600;
   color: var(--ink);
   margin-bottom: 1rem;
-}
-.commit,
-.git-bar {
-  padding: 0.75rem 0;
-  font-size: 0.92rem;
-}
-.commit {
-  border-bottom: 1px solid var(--line);
-}
-.commit-hash,
-.branch {
-  font:
-    1rem Consolas,
-    monospace;
-  margin-right: 0.9rem;
-}
-.commit-msg span {
-  color: var(--border-color);
-}
-.git-bar {
-  color: var(--text);
 }
 .service-icon svg {
   width: 30px;
@@ -695,7 +669,7 @@ body > footer {
   .lead {
     max-width: 95%;
   }
-  #hero img {
+  .machine {
     justify-self: end;
   }
 }
@@ -758,5 +732,120 @@ body > footer {
   .seen,
   details[open] pre {
     animation: enter 0.55s ease-out;
+  }
+}
+.machine {
+  position: relative;
+  aspect-ratio: 640/610;
+  mask-image: none;
+}
+.machine img,
+.machine .engine {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(90deg, transparent, black 13% 87%, transparent);
+}
+.machine .engine + img {
+  display: none;
+}
+.machine .replay {
+  position: absolute;
+  bottom: 2%;
+  right: 2%;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--brand-charcoal);
+  background: black;
+}
+.highlights {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  max-width: 64rem;
+}
+.highlights li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 44px 1fr;
+  gap: 0.45rem 1rem;
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--line);
+}
+.highlights svg {
+  color: var(--cta-red);
+  background: var(--red-tint);
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 12px;
+}
+.highlights span {
+  grid-column: 1/-1;
+}
+@media (min-width: 820px) {
+  .highlights li {
+    grid-template-columns: 44px 9rem 1fr;
+  }
+  .highlights span {
+    grid-column: auto;
+  }
+}
+@media (max-width: 389px) {
+  .socials i {
+    display: none;
+  }
+  .socials small {
+    flex-basis: 100%;
+  }
+  .socials {
+    row-gap: 0.3rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .engine .layer {
+    transition: translate 0.42s cubic-bezier(0.2, 0.7, 0.25, 1);
+  }
+  .engine .lid {
+    translate: var(--dx, 0px) var(--dy, 0px);
+  }
+  .engine .base {
+    translate: calc(-0.65 * var(--dx, 0px)) calc(-0.65 * var(--dy, 0px));
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 110;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .highlights .seen svg * {
+    stroke-dasharray: 110;
+    animation: draw 1.25s ease-out both;
+  }
+  .highlights li {
+    transition: padding 0.35s;
+  }
+  .highlights li:hover {
+    padding-left: 0.5rem;
+  }
+  .project-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card:before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--brand-red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s;
+  }
+  .project-card:is(:hover, :focus-within):before {
+    transform: scaleX(1);
   }
 }
