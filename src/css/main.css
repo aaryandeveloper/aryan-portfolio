@@ -849,3 +849,312 @@ body > footer {
     transform: scaleX(1);
   }
 }
+/* Live project illustrations */
+.showcase {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.featured {
+  padding: 0;
+  overflow: hidden;
+}
+.featured .project-body {
+  padding: clamp(1.2rem, 1.85vw, 1.8rem);
+}
+.featured .project-num {
+  text-transform: uppercase;
+}
+.drawing {
+  display: grid;
+  place-items: center;
+  background-color: black;
+  background-image: radial-gradient(var(--brand-charcoal) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.drawing svg {
+  width: 100%;
+  height: auto;
+  max-width: 390px;
+}
+.signal {
+  stroke: var(--brand-red);
+  stroke-width: 3.5;
+}
+.visit {
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+  padding-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+  font-weight: 600;
+}
+.visit span {
+  background: var(--cta-red);
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-size: 1.25rem;
+}
+@media (min-width: 720px) and (max-width: 1049px) {
+  .showcase .featured {
+    display: grid;
+    grid-template-columns: 35% 65%;
+  }
+}
+@media (min-width: 1050px) {
+  .showcase {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Fixed contact shortcut */
+html {
+  scroll-padding-bottom: 92px;
+}
+.whatsapp {
+  position: fixed;
+  z-index: 4;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--cta-red);
+  color: white;
+  box-shadow:
+    0 6px 24px rgb(0 0 0/0.25),
+    0 0 0 2px white;
+}
+.whatsapp svg {
+  width: 29px;
+  height: 29px;
+}
+.whatsapp span {
+  position: absolute;
+  right: calc(100% + 12px);
+  white-space: nowrap;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  background: black;
+  color: white;
+  border: 1px solid var(--brand-charcoal);
+  font-size: 0.88rem;
+  opacity: 0;
+  pointer-events: none;
+}
+.whatsapp:focus-visible span {
+  opacity: 1;
+}
+.whatsapp:is(:focus-visible, :hover) {
+  background: var(--cta-hover);
+}
+@media (hover: hover) {
+  .whatsapp:hover span {
+    opacity: 1;
+  }
+}
+body > footer {
+  padding-right: max(94px, var(--pad));
+}
+@media (max-width: 760px) {
+  body > footer {
+    padding-right: var(--pad);
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+  .whatsapp {
+    width: 48px;
+    height: 48px;
+  }
+  .machine .replay {
+    right: calc(50% - 22px);
+    bottom: -1rem;
+    background: black;
+  }
+  .contact-form [role="status"] {
+    padding-right: 52px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes halo-ring {
+    0% {
+      transform: scale(0.92);
+      opacity: 0.85;
+    }
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+  @keyframes lift-in {
+    0% {
+      transform: translateY(30px) scale(0.6);
+      opacity: 0;
+    }
+    65% {
+      transform: translateY(-5px) scale(1.08);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  .whatsapp {
+    animation: lift-in 0.72s 0.25s both;
+    transition: background 0.25s;
+  }
+  .whatsapp:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--brand-red);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    animation: halo-ring 1.45s 0.85s 2;
+  }
+  .whatsapp:is(:hover, :focus-visible):before {
+    animation-iteration-count: infinite;
+  }
+  .whatsapp svg,
+  .whatsapp span,
+  .visit span,
+  .drawing svg {
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+      opacity 0.25s;
+  }
+  .whatsapp span {
+    transform: translateX(9px);
+  }
+  .whatsapp:is(:focus-visible, :hover) span {
+    transform: none;
+  }
+  .whatsapp:is(:focus-visible, :hover) svg {
+    transform: rotate(-12deg) scale(1.12);
+  }
+  .visit:is(:hover, :focus-visible) span {
+    transform: translate(3px, -3px) rotate(8deg);
+  }
+  .featured:is(:hover, :focus-within) .drawing svg {
+    transform: scale(1.075);
+  }
+  @keyframes ink {
+    from {
+      stroke-dashoffset: 900;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .featured.seen .drawing path {
+    stroke-dasharray: 900;
+    animation: ink 1.85s ease-out both;
+  }
+  .featured.seen .drawing .signal {
+    animation-delay: 0.38s;
+  }
+  @keyframes shutter {
+    from {
+      clip-path: inset(0 0 100%);
+      transform: translateY(0.35em);
+    }
+    to {
+      clip-path: inset(-10%);
+      transform: none;
+    }
+  }
+  .section-title.seen {
+    animation: shutter 0.78s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0.12;
+      transform: perspective(900px) rotateX(-13deg) translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .skill-card.seen,
+  .project-card.seen,
+  .testimonial-card.seen {
+    transform-origin: top;
+    animation: unfold 0.72s cubic-bezier(0.2, 0.72, 0.25, 1) both;
+  }
+  :is(
+      .skill-card,
+      .project-card,
+      .service-card,
+      .testimonial-card,
+      .stat-card
+    ).seen:nth-child(2n) {
+    animation-delay: 0.09s;
+  }
+  @keyframes slide-tag {
+    from {
+      opacity: 0;
+      transform: translateX(-14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .seen .skill-tag,
+  .seen .contact-item,
+  .highlights .seen span {
+    animation: slide-tag 0.52s ease-out both;
+    animation-delay: calc(0.12s + var(--order, 0) * 0.065s);
+  }
+  .seen .service-icon svg * {
+    stroke-dasharray: 150;
+    animation: draw 1.12s ease-out both;
+  }
+  .seen .author-avatar,
+  .seen .stat-num {
+    animation: lift-in 0.78s ease-out both;
+  }
+  .seen .testimonial-quote {
+    animation: shutter 1s both;
+  }
+  .seen .form-input {
+    animation: slide-tag 0.55s ease-out both;
+    animation-delay: calc(0.1s + var(--order, 0) * 0.08s);
+  }
+  .form-input:focus {
+    border-color: var(--brand-red);
+  }
+  .timeline:before {
+    position: absolute;
+    content: "";
+    left: -1px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--brand-red);
+    transform-origin: top;
+    transform: scaleY(0);
+    transition: transform 1.7s cubic-bezier(0.25, 0.7, 0.25, 1);
+  }
+  .timeline:has(.seen):before {
+    transform: scaleY(1);
+  }
+}
+@media (max-width: 760px) {
+  .visit {
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+  .project-card summary {
+    padding-right: 34px;
+  }
+}

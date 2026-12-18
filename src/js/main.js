@@ -70,6 +70,14 @@ window.addEventListener("scroll", updateScroll, { passive: true });
 window.addEventListener("resize", updateScroll);
 requestAnimationFrame(updateScroll);
 if ("IntersectionObserver" in window) {
+  // Stagger related items independently inside each section.
+  for (const selector of [".skill-tags", ".contact-info", ".contact-form"]) {
+    document.querySelectorAll(selector).forEach((group) => {
+      group
+        .querySelectorAll(".skill-tag, .contact-item, .form-input")
+        .forEach((item, index) => item.style.setProperty("--order", index));
+    });
+  }
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries)
       if (entry.isIntersecting) {
