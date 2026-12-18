@@ -201,8 +201,8 @@ if ("IntersectionObserver" in window) {
 }
 
 const form = find("#contact-form");
-const statusBox = find("[role=status]");
-const submit = find("[type=submit]");
+const statusBox = form.querySelector("[role=status]");
+const submit = form.querySelector("[type=submit]");
 const fields = [...form.querySelectorAll(".form-input")];
 function validate(field) {
   const min = field.tagName === "TEXTAREA" ? 10 : 1;
@@ -226,7 +226,11 @@ form.addEventListener("submit", async (event) => {
     return;
   }
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
+  // Allow for slow provider connections without retrying a potentially delivered POST.
+  const timeout = setTimeout(() => controller.abort(), 45000);
+  const delayNotice = setTimeout(() => {
+    statusBox.textContent = "Still waiting for FormSubmit. Please keep this page open.";
+  }, 8000);
   submit.disabled = true;
   fields.forEach((field) => (field.readOnly = true));
   statusBox.textContent = "Sending your message…";
@@ -254,10 +258,11 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     statusBox.textContent =
       (error.name === "AbortError"
-        ? "The request timed out."
+        ? "The request timed out. Delivery is uncertain."
         : "No confirmation received.") +
-      " Please check your connection or email me directly.";
+      " Your message is still here. You can email me directly.";
   } finally {
+    clearTimeout(delayNotice);
     clearTimeout(timeout);
     submit.disabled = false;
     fields.forEach((field) => (field.readOnly = false));
