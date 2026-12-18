@@ -1,22 +1,20 @@
-import { defineConfig } from 'vite';
-import { compression } from 'vite-plugin-compression2';
+import { defineConfig } from "vite";
+import { compression } from "vite-plugin-compression2";
 
-const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1] || '';
-const base = process.env.VITE_BASE_PATH || (repoName ? `/${repoName}/` : './');
-
+const base = process.env.VITE_BASE_PATH || "./";
 export default defineConfig({
   base,
   plugins: [
     compression({
-      algorithms: ['gzip', 'brotliCompress'],
+      algorithms: ["gzip", "brotliCompress"],
       exclude: [/\.(br)$/, /\.(gz)$/],
     }),
   ],
   build: {
-    outDir: 'dist',
-    assetsDir: 'assets',
+    outDir: "dist",
+    assetsDir: "assets",
     cssMinify: true,
-    minify: 'esbuild',
+    minify: "esbuild",
     rollupOptions: {
       output: {
         manualChunks: undefined,
@@ -25,6 +23,6 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    open: true,
+    open: false,
   },
 });
