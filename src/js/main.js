@@ -186,3 +186,42 @@ form.addEventListener("submit", async (event) => {
 });
 
 setupMotion();
+// Fragment links still reach all three articles when scripting is unavailable.
+function setupStudies() {
+  const nav = find(".study-nav");
+  const choices = [...nav.querySelectorAll("a")];
+  const panels = choices.map((link) => find(link.hash));
+  function show(choice) {
+    choices.forEach((link, index) => {
+      panels[index].hidden = link !== choice;
+      if (link === choice) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  function followHash() {
+    const choice = choices.find((link) => link.hash === location.hash);
+    if (!choice) return;
+    show(choice);
+    choice.focus({ preventScroll: true });
+    nav.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+  show(choices[0]);
+  if (location.hash.startsWith("#case-")) followHash();
+  window.addEventListener("hashchange", followHash);
+  for (const link of document.querySelectorAll(".study-nav a, .study-link")) {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey)
+        return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+      const choice = choices.find((item) => item.hash === link.hash);
+      show(choice);
+      if (!nav.contains(link)) {
+        choice.focus({ preventScroll: true });
+        nav.scrollIntoView({ block: "start" });
+      }
+      updateScroll();
+    });
+  }
+}
+setupStudies();

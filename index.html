@@ -185,6 +185,9 @@
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#case-studies">Case Studies</a></li>
+          <li><a href="#plugins">Plugins</a></li>
+          <li><a href="#automation">AI Automation</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -640,14 +643,21 @@ $ echo "7 years. 176 projects. Let's build."
                 ><span class="project-tag">Jobber API</span
                 ><span class="project-tag">AI chat</span>
               </div>
-              <a
-                class="visit"
-                href="https://meandmyvan.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit website for Me and My Van (opens in a new tab)"
-                >Visit website <span aria-hidden="true">↗</span></a
-              >
+              <div class="project-actions">
+                <a
+                  class="study-link"
+                  href="#case-van"
+                  aria-label="Case study for Me and My Van"
+                  >Case study</a
+                ><a
+                  class="visit"
+                  href="https://meandmyvan.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit website for Me and My Van (opens in a new tab)"
+                  >Visit website <span aria-hidden="true">↗</span></a
+                >
+              </div>
             </div>
           </article>
           <article class="project-card featured reveal">
@@ -734,14 +744,21 @@ $ echo "7 years. 176 projects. Let's build."
                 ><span class="project-tag">Translation APIs</span
                 ><span class="project-tag">Web scraping</span>
               </div>
-              <a
-                class="visit"
-                href="https://casalatam24.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit website for CasaLatam24 (opens in a new tab)"
-                >Visit website <span aria-hidden="true">↗</span></a
-              >
+              <div class="project-actions">
+                <a
+                  class="study-link"
+                  href="#case-casa"
+                  aria-label="Case study for CasaLatam24"
+                  >Case study</a
+                ><a
+                  class="visit"
+                  href="https://casalatam24.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit website for CasaLatam24 (opens in a new tab)"
+                  >Visit website <span aria-hidden="true">↗</span></a
+                >
+              </div>
             </div>
           </article>
           <article class="project-card featured reveal">
@@ -1190,14 +1207,21 @@ $ echo "7 years. 176 projects. Let's build."
                 ><span class="project-tag">Gift Up! API</span
                 ><span class="project-tag">HostBuddy</span>
               </div>
-              <a
-                class="visit"
-                href="https://peacockparc.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit website for Peacock Parc (opens in a new tab)"
-                >Visit website <span aria-hidden="true">↗</span></a
-              >
+              <div class="project-actions">
+                <a
+                  class="study-link"
+                  href="#case-parc"
+                  aria-label="Case study for Peacock Parc"
+                  >Case study</a
+                ><a
+                  class="visit"
+                  href="https://peacockparc.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit website for Peacock Parc (opens in a new tab)"
+                  >Visit website <span aria-hidden="true">↗</span></a
+                >
+              </div>
             </div>
           </article>
         </div>
@@ -1222,6 +1246,862 @@ $ echo "7 years. 176 projects. Let's build."
             <path d="M5 9l7 7 7-7" />
           </svg>
         </button>
+      </section>
+
+      <section id="case-studies" aria-labelledby="case-heading">
+        <div class="section-eyebrow">/ Inside the projects</div>
+        <h2 id="case-heading" class="section-title reveal">Case Studies</h2>
+        <nav class="study-nav" aria-label="Choose a case study">
+          <a href="#case-casa"><span>01</span>CasaLatam24</a
+          ><a href="#case-van"><span>02</span>Me and My Van</a
+          ><a href="#case-parc"><span>03</span>Peacock Parc</a>
+        </nav>
+
+        <article
+          class="study reveal"
+          id="case-casa"
+          aria-labelledby="title-casa"
+        >
+          <div class="study-text">
+            <div class="byline">
+              CasaLatam24 <span> / </span> Site design &amp; team development
+            </div>
+            <h3 id="title-casa">A multilingual property directory</h3>
+            <p>
+              The site needed to bring properties, agents and agencies into one
+              directory and present listings in multiple languages.
+            </p>
+            <p>
+              I designed the entire site and worked with the team on the Laravel
+              and Botble CMS build. We wrote scrapers to import all three record
+              types and connected OpenAI and other translation APIs.
+            </p>
+            <p>
+              <strong>Result</strong> The team could import listings and
+              translate their content without retyping each record.
+            </p>
+            <a
+              class="study-visit"
+              href="https://casalatam24.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Visit CasaLatam24
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </a>
+          </div>
+          <div class="blueprint" aria-hidden="true">
+            <svg
+              class="circuits"
+              viewBox="0 0 400 300"
+              preserveAspectRatio="none"
+              fill="none"
+            >
+              <path
+                d="M200 150V44 M200 150V193L98 247 M200 150V193L302 247"
+                stroke="var(--text-color)"
+                stroke-width="1.5"
+              />
+              <path
+                class="pulse"
+                d="M200 150V44 M200 150V193L98 247 M200 150V193L302 247"
+                stroke="var(--brand-red)"
+                stroke-width="3"
+              />
+            </svg>
+            <div class="hub">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-building-2"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M10 12h4" />
+                <path d="M10 8h4" />
+                <path d="M14 21v-3a2 2 0 0 0-4 0v3" />
+                <path
+                  d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"
+                />
+                <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" />
+              </svg>
+            </div>
+            <div class="node">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-database"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                <path d="M3 12a9 3 0 0 0 18 0" />
+              </svg>
+              Data imports
+            </div>
+            <div class="node">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-layers"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+                />
+                <path
+                  d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+                />
+                <path
+                  d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+                />
+              </svg>
+              Botble CMS
+            </div>
+            <div class="node">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-languages"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m5 8 6 6" />
+                <path d="m4 14 6-6 2-3" />
+                <path d="M2 5h12" />
+                <path d="M7 2h1" />
+                <path d="m22 22-5-10-5 10" />
+                <path d="M14 18h6" />
+              </svg>
+              Translations
+            </div>
+          </div>
+        </article>
+        <article class="study reveal" id="case-van" aria-labelledby="title-van">
+          <div class="study-text">
+            <div class="byline">
+              Me and My Van <span> / </span> Design &amp; development
+            </div>
+            <h3 id="title-van">
+              From home repair questions to service requests
+            </h3>
+            <p>
+              Homeowners needed a way to explore repair services and ask
+              questions. The business also needed its WordPress site connected
+              to Jobber.
+            </p>
+            <p>
+              I designed the site, built a custom WordPress theme in PHP and
+              connected it to the Jobber API. I also set up automated chat for
+              visitor questions.
+            </p>
+            <p>
+              <strong>Result</strong> Homeowners can check which repairs are
+              available and ask follow-up questions without leaving the site.
+            </p>
+            <a
+              class="study-visit"
+              href="https://meandmyvan.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Visit Me and My Van
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </a>
+          </div>
+          <div class="blueprint" aria-hidden="true">
+            <svg
+              class="circuits"
+              viewBox="0 0 400 300"
+              preserveAspectRatio="none"
+              fill="none"
+            >
+              <path
+                d="M200 150V44 M200 150V193L98 247 M200 150V193L302 247"
+                stroke="var(--text-color)"
+                stroke-width="1.5"
+              />
+              <path
+                class="pulse"
+                d="M200 150V44 M200 150V193L98 247 M200 150V193L302 247"
+                stroke="var(--brand-red)"
+                stroke-width="3"
+              />
+            </svg>
+            <div class="hub">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-van"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M13 6v5a1 1 0 0 0 1 1h6.102a1 1 0 0 1 .712.298l.898.91a1 1 0 0 1 .288.702V17a1 1 0 0 1-1 1h-3"
+                />
+                <path
+                  d="M5 18H3a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2h12c1.1 0 2.1.8 2.4 1.8l1.176 4.2"
+                />
+                <path d="M9 18h5" />
+                <circle cx="16" cy="18" r="2" />
+                <circle cx="7" cy="18" r="2" />
+              </svg>
+            </div>
+            <div class="node">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-panels-top-left"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="18" height="18" x="3" y="3" rx="2" />
+                <path d="M3 9h18" />
+                <path d="M9 21V9" />
+              </svg>
+              Custom theme
+            </div>
+            <div class="node">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-webhook"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"
+                />
+                <path
+                  d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"
+                />
+                <path
+                  d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"
+                />
+              </svg>
+              Jobber API
+            </div>
+            <div class="node">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-bot"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 8V4H8" />
+                <rect width="16" height="12" x="4" y="8" rx="2" />
+                <path d="M2 14h2" />
+                <path d="M20 14h2" />
+                <path d="M15 13v2" />
+                <path d="M9 13v2" />
+              </svg>
+              AI chat
+            </div>
+          </div>
+        </article>
+        <article
+          class="study reveal"
+          id="case-parc"
+          aria-labelledby="title-parc"
+        >
+          <div class="study-text">
+            <div class="byline">
+              Peacock Parc <span> / </span> Design &amp; development
+            </div>
+            <h3 id="title-parc">Cabin stays, gift cards and guest support</h3>
+            <p>
+              Guests planning a group stay needed to explore cabins, check
+              booking options and get answers to questions about the property.
+            </p>
+            <p>
+              I designed and developed the WordPress site around three guest
+              tasks. I embedded the Hospitable booking widget, integrated the
+              Gift Up! API and added the HostBuddy chatbot.
+            </p>
+            <p>
+              <strong>Result</strong> Guests can start a reservation, buy a gift
+              card or ask a question from the property website.
+            </p>
+            <a
+              class="study-visit"
+              href="https://peacockparc.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Visit Peacock Parc
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-arrow-up-right"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </a>
+          </div>
+          <div class="blueprint" aria-hidden="true">
+            <svg
+              class="circuits"
+              viewBox="0 0 400 300"
+              preserveAspectRatio="none"
+              fill="none"
+            >
+              <path
+                d="M200 150V44 M200 150V193L98 247 M200 150V193L302 247"
+                stroke="var(--text-color)"
+                stroke-width="1.5"
+              />
+              <path
+                class="pulse"
+                d="M200 150V44 M200 150V193L98 247 M200 150V193L302 247"
+                stroke="var(--brand-red)"
+                stroke-width="3"
+              />
+            </svg>
+            <div class="hub">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-trees"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0"
+                />
+                <path d="M7 16v6" />
+                <path d="M13 19v3" />
+                <path
+                  d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"
+                />
+              </svg>
+            </div>
+            <div class="node">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-calendar-days"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M8 2v3" />
+                <path d="M16 2v3" />
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18" />
+                <path d="M8 13h.01" />
+                <path d="M12 13h.01" />
+                <path d="M16 13h.01" />
+                <path d="M8 17h.01" />
+                <path d="M12 17h.01" />
+                <path d="M16 17h.01" />
+              </svg>
+              Hospitable
+            </div>
+            <div class="node">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-gift"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 7v14" />
+                <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" />
+                <path
+                  d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"
+                />
+                <rect x="3" y="7" width="18" height="4" rx="1" />
+              </svg>
+              Gift Up!
+            </div>
+            <div class="node">
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-messages-square"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
+                />
+                <path
+                  d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"
+                />
+              </svg>
+              HostBuddy
+            </div>
+          </div>
+        </article>
+      </section>
+      <section id="plugins" aria-labelledby="plugins-heading">
+        <div class="plugin-intro">
+          <div class="section-eyebrow">/ WordPress development</div>
+          <h2 class="section-title reveal" id="plugins-heading">
+            Custom Plugins
+          </h2>
+          <p>
+            I develop custom WordPress plugins in PHP for features that need to
+            keep working when a site changes themes.
+          </p>
+          <a href="#contact" class="study-visit"
+            >Discuss a plugin
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-arrow-right"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+        <div class="plugin-list">
+          <details class="reveal" open>
+            <summary>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-plug"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 22v-5" />
+                <path d="M15 8V2" />
+                <path
+                  d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"
+                />
+                <path d="M9 8V2" />
+              </svg>
+              API integrations
+            </summary>
+            <p>
+              I build WordPress plugins that connect a site to the services a
+              business already uses. For example, a home services site can send
+              a customer enquiry to a field service platform.
+            </p>
+          </details>
+          <details class="reveal">
+            <summary>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-shopping-cart"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"
+                />
+                <path
+                  d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"
+                />
+                <circle cx="18" cy="20" r="2" />
+                <circle cx="8" cy="20" r="2" />
+              </svg>
+              WooCommerce extensions
+            </summary>
+            <p>
+              I customize checkout, payment and inventory workflows. A plugin
+              can apply a store’s shipping rules or add the fields a team needs
+              to fulfill an order.
+            </p>
+          </details>
+          <details class="reveal">
+            <summary>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-blocks"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"
+                />
+                <rect x="14" y="2" width="8" height="8" rx="1" />
+              </svg>
+              Gutenberg blocks
+            </summary>
+            <p>
+              I build reusable blocks for the WordPress editor. A team can
+              change copy and images on a service page while keeping its layout
+              consistent with the rest of the site.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="automation" aria-labelledby="automation-heading">
+        <div class="section-eyebrow">/ How it works</div>
+        <h2 id="automation-heading" class="section-title reveal">
+          AI &amp; Automation
+        </h2>
+        <article class="workflow reveal">
+          <div>
+            <div class="byline">CasaLatam24</div>
+            <h3>Translation</h3>
+            <p>
+              The team used OpenAI and other translation APIs to turn property
+              descriptions into multilingual listing content.
+            </p>
+          </div>
+          <ol class="route">
+            <li>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-file-text"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+                />
+                <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+                <path d="M10 9H8" />
+                <path d="M16 13H8" />
+                <path d="M16 17H8" />
+              </svg>
+              <span>Listing text</span>
+            </li>
+            <li>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-languages"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m5 8 6 6" />
+                <path d="m4 14 6-6 2-3" />
+                <path d="M2 5h12" />
+                <path d="M7 2h1" />
+                <path d="m22 22-5-10-5 10" />
+                <path d="M14 18h6" />
+              </svg>
+              <span>Translation APIs</span>
+            </li>
+            <li>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-globe"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                <path d="M2 12h20" />
+              </svg>
+              <span>Translated copy</span>
+            </li>
+          </ol>
+        </article>
+        <article class="workflow reveal">
+          <div>
+            <div class="byline">CasaLatam24</div>
+            <h3>Data imports</h3>
+            <p>
+              We built scrapers for three types of records so the directory
+              could import properties, agencies and agents.
+            </p>
+          </div>
+          <ol class="route">
+            <li>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-table-properties"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M15 3v18" />
+                <rect width="18" height="18" x="3" y="3" rx="2" />
+                <path d="M21 9H3" />
+                <path d="M21 15H3" />
+              </svg>
+              <span>Source records</span>
+            </li>
+            <li>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-code-xml"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m18 16 4-4-4-4" />
+                <path d="m6 8-4 4 4 4" />
+                <path d="m14.5 4-5 16" />
+              </svg>
+              <span>Scrapers</span>
+            </li>
+            <li>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-database"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                <path d="M3 12a9 3 0 0 0 18 0" />
+              </svg>
+              <span>CMS records</span>
+            </li>
+          </ol>
+        </article>
+        <article class="workflow reveal">
+          <div>
+            <div class="byline">Me and My Van · Express Rooter Toronto</div>
+            <h3>AI chat</h3>
+            <p>
+              I set up automated chat on both WordPress sites so visitors can
+              ask about services while browsing.
+            </p>
+          </div>
+          <ol class="route">
+            <li>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-message-circle"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                />
+              </svg>
+              <span>Visitor question</span>
+            </li>
+            <li>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-bot"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 8V4H8" />
+                <rect width="16" height="12" x="4" y="8" rx="2" />
+                <path d="M2 14h2" />
+                <path d="M20 14h2" />
+                <path d="M15 13v2" />
+                <path d="M9 13v2" />
+              </svg>
+              <span>AI assistant</span>
+            </li>
+            <li>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-messages-square"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
+                />
+                <path
+                  d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"
+                />
+              </svg>
+              <span>Chat reply</span>
+            </li>
+          </ol>
+        </article>
       </section>
       <section id="experience" aria-labelledby="experience-heading">
         <div class="section-eyebrow">/ EXPERIENCE</div>
