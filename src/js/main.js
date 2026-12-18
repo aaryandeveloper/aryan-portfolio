@@ -45,28 +45,107 @@ theme.onclick = () => {
   }
 };
 function setupProjectList() {
-  const grid = find(".showcase");
-  const extra = Array.from(grid.children).slice(6);
-  if (!extra.length) return;
-
+  const grid = find("#project-list");
+  const cards = Array.from(grid.children);
+  const filters = find("#project-filters");
+  const buttons = Array.from(filters.querySelectorAll("button"));
   const toggle = find("#project-toggle");
-  const first = extra[0];
-  first.tabIndex = -1;
-  function setExpanded(expanded) {
-    for (const card of extra) card.hidden = !expanded;
+  const status = find("#project-count");
+  const limit = 6;
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  let selected = buttons[0];
+  let matches = cards;
+  const results = new Map(
+    buttons.map((button) => {
+      const key = button.dataset.filter;
+      const group =
+        key === "all"
+          ? cards
+          : cards.filter((card) =>
+              card.dataset.categories?.split(" ").includes(key),
+            );
+      button.querySelector("span").textContent = group.length;
+      return [button, group];
+    }),
+  );
+
+  function render(expanded, animate = false) {
+    const visible = expanded ? matches : matches.slice(0, limit);
+    for (const card of cards) {
+      card.hidden = !visible.includes(card);
+      card.classList.toggle(
+        "wide-project",
+        visible.length % 3 === 1 && card === visible.at(-1),
+      );
+    }
+    toggle.hidden = matches.length <= limit;
     toggle.setAttribute("aria-expanded", String(expanded));
     toggle.querySelector("span").textContent = expanded
       ? "Show Less"
       : "View All Projects";
+    const label = selected.firstChild.textContent.trim();
+    status.textContent =
+      label +
+      " · Showing " +
+      visible.length +
+      " of " +
+      matches.length +
+      (matches.length === 1 ? " project" : " projects");
+    if (animate && motion.matches && grid.animate) {
+      visible.forEach((card, i) => {
+        card
+          .getAnimations()
+          .filter((a) => a.id === "filter-reveal")
+          .forEach((a) => a.cancel());
+        card.animate(
+          [
+            { opacity: 0.35, translate: "0 16px", scale: ".985" },
+            { opacity: 1, translate: "0 0", scale: "1" },
+          ],
+          {
+            id: "filter-reveal",
+            duration: 440,
+            delay: i * 48,
+            fill: "backwards",
+            easing: "cubic-bezier(.2,.75,.25,1)",
+          },
+        );
+      });
+    }
   }
 
-  setExpanded(false);
-  toggle.hidden = false;
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (button === selected) return;
+      const from = selected.getBoundingClientRect();
+      const to = button.getBoundingClientRect();
+      selected.setAttribute("aria-pressed", "false");
+      selected = button;
+      selected.setAttribute("aria-pressed", "true");
+      matches = results.get(selected);
+      render(false, true);
+      if (motion.matches && selected.animate) {
+        // Travel along a row, but never sweep across other controls on a wrapped layout.
+        const offset =
+          Math.abs(from.top - to.top) < 2 ? (from.left - to.left) * 0.12 : 0;
+        selected.animate(
+          [
+            { transform: "translateX(" + offset + "px) scale(.95)" },
+            { transform: "none" },
+          ],
+          { duration: 330, easing: "cubic-bezier(.2,.85,.35,1.3)" },
+        );
+      }
+      updateScroll();
+    });
+  }
+  filters.hidden = false;
+  render(false);
   toggle.addEventListener("click", () => {
     const expanding = toggle.getAttribute("aria-expanded") === "false";
-    setExpanded(expanding);
-    // Keep keyboard focus at the boundary when the button moves down the page.
-    const target = expanding ? first : toggle;
+    render(expanding);
+    const target = expanding ? matches[limit] : toggle;
+    if (expanding) target.tabIndex = -1;
     target.focus({ preventScroll: true });
     target.scrollIntoView({
       block: expanding ? "start" : "center",

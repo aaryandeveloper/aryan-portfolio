@@ -605,8 +605,67 @@ $ echo "7 years. 176 projects. Let's build."
             Projects That Ship Results
           </h2>
         </div>
+        <div
+          id="project-filters"
+          role="group"
+          aria-label="Filter projects by category"
+          hidden
+        >
+          <button
+            type="button"
+            data-filter="all"
+            aria-controls="project-list"
+            aria-pressed="true"
+          >
+            All<span aria-hidden="true"></span>
+          </button>
+          <button
+            type="button"
+            data-filter="wp"
+            aria-controls="project-list"
+            aria-pressed="false"
+          >
+            WordPress<span aria-hidden="true"></span>
+          </button>
+          <button
+            type="button"
+            data-filter="laravel"
+            aria-controls="project-list"
+            aria-pressed="false"
+          >
+            Laravel<span aria-hidden="true"></span>
+          </button>
+          <button
+            type="button"
+            data-filter="woo"
+            aria-controls="project-list"
+            aria-pressed="false"
+          >
+            WooCommerce<span aria-hidden="true"></span>
+          </button>
+          <button
+            type="button"
+            data-filter="api"
+            aria-controls="project-list"
+            aria-pressed="false"
+          >
+            API Integration<span aria-hidden="true"></span>
+          </button>
+          <button
+            type="button"
+            data-filter="ai"
+            aria-controls="project-list"
+            aria-pressed="false"
+          >
+            AI Automation<span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p id="project-count" role="status"></p>
         <div class="showcase" id="project-list">
-          <article class="project-card featured reveal">
+          <article
+            class="project-card featured reveal"
+            data-categories="wp api ai"
+          >
             <div class="drawing">
               <svg
                 aria-hidden="true"
@@ -660,7 +719,10 @@ $ echo "7 years. 176 projects. Let's build."
               </div>
             </div>
           </article>
-          <article class="project-card featured reveal">
+          <article
+            class="project-card featured reveal"
+            data-categories="wp api ai"
+          >
             <div class="drawing">
               <svg
                 aria-hidden="true"
@@ -707,7 +769,10 @@ $ echo "7 years. 176 projects. Let's build."
               >
             </div>
           </article>
-          <article class="project-card featured reveal">
+          <article
+            class="project-card featured reveal"
+            data-categories="laravel api ai"
+          >
             <div class="drawing">
               <svg
                 aria-hidden="true"
@@ -762,7 +827,10 @@ $ echo "7 years. 176 projects. Let's build."
               </div>
             </div>
           </article>
-          <article class="project-card featured reveal">
+          <article
+            class="project-card featured reveal"
+            data-categories="wp woo api"
+          >
             <div class="drawing">
               <svg
                 aria-hidden="true"
@@ -826,7 +894,7 @@ $ echo "7 years. 176 projects. Let's build."
               >
             </div>
           </article>
-          <article class="project-card featured reveal">
+          <article class="project-card featured reveal" data-categories="wp">
             <div class="drawing">
               <svg
                 aria-hidden="true"
@@ -868,7 +936,10 @@ $ echo "7 years. 176 projects. Let's build."
               >
             </div>
           </article>
-          <article class="project-card featured reveal">
+          <article
+            class="project-card featured reveal"
+            data-categories="wp api"
+          >
             <div class="drawing">
               <svg
                 aria-hidden="true"
@@ -912,7 +983,10 @@ $ echo "7 years. 176 projects. Let's build."
               >
             </div>
           </article>
-          <article class="project-card featured reveal">
+          <article
+            class="project-card featured reveal"
+            data-categories="wp api"
+          >
             <div class="drawing">
               <svg
                 aria-hidden="true"
@@ -956,7 +1030,10 @@ $ echo "7 years. 176 projects. Let's build."
               >
             </div>
           </article>
-          <article class="project-card featured reveal">
+          <article
+            class="project-card featured reveal"
+            data-categories="wp api ai"
+          >
             <div class="drawing">
               <svg
                 aria-hidden="true"
@@ -1000,7 +1077,10 @@ $ echo "7 years. 176 projects. Let's build."
               >
             </div>
           </article>
-          <article class="project-card featured reveal">
+          <article
+            class="project-card featured reveal"
+            data-categories="wp api"
+          >
             <div class="drawing">
               <svg
                 aria-hidden="true"
@@ -1045,7 +1125,10 @@ $ echo "7 years. 176 projects. Let's build."
               >
             </div>
           </article>
-          <article class="project-card featured reveal">
+          <article
+            class="project-card featured reveal"
+            data-categories="wp woo"
+          >
             <div class="drawing">
               <svg
                 aria-hidden="true"
@@ -1089,7 +1172,7 @@ $ echo "7 years. 176 projects. Let's build."
               >
             </div>
           </article>
-          <article class="project-card featured reveal">
+          <article class="project-card featured reveal" data-categories="wp">
             <div class="drawing">
               <svg
                 aria-hidden="true"
@@ -1131,7 +1214,7 @@ $ echo "7 years. 176 projects. Let's build."
               >
             </div>
           </article>
-          <article class="project-card featured reveal">
+          <article class="project-card featured reveal" data-categories="wp">
             <div class="drawing">
               <svg
                 aria-hidden="true"
@@ -1173,7 +1256,10 @@ $ echo "7 years. 176 projects. Let's build."
               >
             </div>
           </article>
-          <article class="project-card featured reveal">
+          <article
+            class="project-card featured reveal"
+            data-categories="wp api ai"
+          >
             <div class="drawing">
               <svg
                 aria-hidden="true"
