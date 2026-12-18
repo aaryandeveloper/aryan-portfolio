@@ -732,17 +732,18 @@ $ echo "7 years. 176 projects. Let's build."
               <div class="project-num">03 / Real estate</div>
               <h3 class="project-title">CasaLatam24</h3>
               <p class="project-desc">
-                I designed the entire property website and worked on the
-                development team. We built it with Laravel and Botble CMS, used
-                OpenAI and other APIs for translations, and built scrapers to
-                import properties, agencies and agents.
+                I designed the site and helped build it with Laravel and Botble
+                CMS. Our team replaced CSV imports with a scraper that saves
+                property, agent and agency records as JSON. We used OpenAI and
+                other APIs for translations.
               </p>
               <div class="project-tags">
                 <span class="project-tag">Laravel</span
                 ><span class="project-tag">Botble CMS</span
                 ><span class="project-tag">OpenAI</span
                 ><span class="project-tag">Translation APIs</span
-                ><span class="project-tag">Web scraping</span>
+                ><span class="project-tag">Web scraping</span
+                ><span class="project-tag">JSON</span>
               </div>
               <div class="project-actions">
                 <a
@@ -1196,11 +1197,13 @@ $ echo "7 years. 176 projects. Let's build."
               <div class="project-num">13 / Hospitality</div>
               <h3 class="project-title">Peacock Parc</h3>
               <p class="project-desc">
-                I designed and custom-built this WordPress site for cabin stays
-                and group retreats. I integrated the Hospitable booking widget,
-                the Gift Up! API for gift cards and the HostBuddy chatbot.
+                I designed the cabin rental site in HTML, then converted it into
+                WordPress pages with a custom theme. I integrated Hospitable for
+                bookings, Gift Up! for gift cards and HostBuddy for guest chat.
               </p>
               <div class="project-tags">
+                <span class="project-tag">HTML</span
+                ><span class="project-tag">Custom theme</span>
                 <span class="project-tag">WordPress</span
                 ><span class="project-tag">Custom development</span
                 ><span class="project-tag">Hospitable widget</span
@@ -1266,19 +1269,26 @@ $ echo "7 years. 176 projects. Let's build."
             <div class="byline">
               CasaLatam24 <span> / </span> Site design &amp; team development
             </div>
-            <h3 id="title-casa">A multilingual property directory</h3>
+            <h3 id="title-casa">Replacing CSV uploads with JSON imports</h3>
             <p>
-              The site needed to bring properties, agents and agencies into one
-              directory and present listings in multiple languages.
+              I designed CasaLatam24 and worked on the Laravel and Botble CMS
+              development team. We first used CSV files to import properties,
+              agents and agencies. The client found the process too
+              time-consuming.
             </p>
             <p>
-              I designed the entire site and worked with the team on the Laravel
-              and Botble CMS build. We wrote scrapers to import all three record
-              types and connected OpenAI and other translation APIs.
+              We built a scraper that saves the records as JSON files in a
+              folder on the site. The importer reads those files directly into
+              Botble CMS. We also connected OpenAI and other APIs for listing
+              translations.
             </p>
             <p>
-              <strong>Result</strong> The team could import listings and
-              translate their content without retyping each record.
+              <strong>Result</strong> The client no longer needed to prepare CSV
+              files for those imports.
+            </p>
+            <p>
+              <strong>Next request</strong> The client has asked to use
+              Broker.ai as the next import source.
             </p>
             <a
               class="study-visit"
@@ -1364,7 +1374,7 @@ $ echo "7 years. 176 projects. Let's build."
                 <path d="M3 5v14a9 3 0 0 0 18 0V5" />
                 <path d="M3 12a9 3 0 0 0 18 0" />
               </svg>
-              Data imports
+              JSON imports
             </div>
             <div class="node">
               <svg
@@ -1587,19 +1597,20 @@ $ echo "7 years. 176 projects. Let's build."
             <div class="byline">
               Peacock Parc <span> / </span> Design &amp; development
             </div>
-            <h3 id="title-parc">Cabin stays, gift cards and guest support</h3>
+            <h3 id="title-parc">From HTML to a custom WordPress theme</h3>
             <p>
-              Guests planning a group stay needed to explore cabins, check
-              booking options and get answers to questions about the property.
+              I first designed and built the full Peacock Parc site in HTML. The
+              next step was to bring that design into WordPress and add the
+              features guests need to plan a cabin stay.
             </p>
             <p>
-              I designed and developed the WordPress site around three guest
-              tasks. I embedded the Hospitable booking widget, integrated the
-              Gift Up! API and added the HostBuddy chatbot.
+              I converted the HTML layouts into WordPress pages, built the
+              custom theme and integrated the Hospitable booking widget, the
+              Gift Up! API and the HostBuddy chatbot.
             </p>
             <p>
               <strong>Result</strong> Guests can start a reservation, buy a gift
-              card or ask a question from the property website.
+              card or ask a question directly on the site.
             </p>
             <a
               class="study-visit"
@@ -1956,8 +1967,9 @@ $ echo "7 years. 176 projects. Let's build."
             <div class="byline">CasaLatam24</div>
             <h3>Data imports</h3>
             <p>
-              We built scrapers for three types of records so the directory
-              could import properties, agencies and agents.
+              The scraper saves property, agency and agent records as JSON
+              files. The importer reads them from the site’s folder into Botble
+              CMS, replacing the earlier CSV process.
             </p>
           </div>
           <ol class="route">
@@ -1980,7 +1992,7 @@ $ echo "7 years. 176 projects. Let's build."
                 <path d="M21 9H3" />
                 <path d="M21 15H3" />
               </svg>
-              <span>Source records</span>
+              <span>Web scraper</span>
             </li>
             <li>
               <svg
@@ -2000,7 +2012,7 @@ $ echo "7 years. 176 projects. Let's build."
                 <path d="m6 8-4 4 4 4" />
                 <path d="m14.5 4-5 16" />
               </svg>
-              <span>Scrapers</span>
+              <span>JSON files</span>
             </li>
             <li>
               <svg
@@ -2020,7 +2032,7 @@ $ echo "7 years. 176 projects. Let's build."
                 <path d="M3 5v14a9 3 0 0 0 18 0V5" />
                 <path d="M3 12a9 3 0 0 0 18 0" />
               </svg>
-              <span>CMS records</span>
+              <span>Botble CMS</span>
             </li>
           </ol>
         </article>
