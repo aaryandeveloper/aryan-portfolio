@@ -1,3 +1,4 @@
+import { entries, portfolio } from "./scripts/projects.js";
 import { defineConfig } from "vite";
 import { compression } from "vite-plugin-compression2";
 
@@ -5,6 +6,7 @@ const base = process.env.VITE_BASE_PATH || "./";
 export default defineConfig({
   base,
   plugins: [
+    portfolio(),
     compression({
       algorithms: ["gzip", "brotliCompress"],
       exclude: [/\.(br)$/, /\.(gz)$/],
@@ -16,6 +18,7 @@ export default defineConfig({
     cssMinify: true,
     minify: "esbuild",
     rollupOptions: {
+      input: entries(),
       output: {
         manualChunks: undefined,
       },

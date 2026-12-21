@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  viewBox="0 0 300 150"
+  stroke="white"
+  fill="none"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  stroke-width="2.4"
+>
+  <path
+    d="M57 30H224Q231 30 231 37V113Q231 120 224 120H57Q50 120 50 113V37Q50 30 57 30ZM50 49H231M63 40H65M75 40H77M87 40H89M74 104V92H90V104ZM105 104V82H121V104ZM136 104V72H152V104ZM170 104H178"
+  />
+  <path
+    class="signal"
+    d="M67 79L111 64L132 67L156 56M191 56a24 24 0 1 0 .01 0M208 97L244 130M181 84L190 76L196 79L204 71"
+  />
+</svg>

@@ -1,13 +1,14 @@
+import { setupTheme } from "./theme.js";
 import { setupMotion } from "./motion.js";
 const root = document.documentElement;
 const find = (selector) => document.querySelector(selector);
 const menu = find("#menu");
-const theme = find("#theme");
+
 const links = [...document.querySelectorAll("#links a")];
 const progress = find("#scroll-progress");
 const sections = links.map((link) => find(link.hash));
 root.classList.add("js");
-menu.hidden = theme.hidden = false;
+menu.hidden = false;
 function setMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
 }
@@ -24,26 +25,7 @@ document.addEventListener("keydown", (e) => {
     menu.focus();
   }
 });
-function setTheme(dark) {
-  root.classList.toggle("dark", dark);
-  theme.setAttribute("aria-pressed", String(dark));
-}
-try {
-  setTheme(localStorage.getItem("theme") === "dark");
-} catch {
-  /* Storage is optional. */
-}
-theme.onclick = () => {
-  setTheme(!root.classList.contains("dark"));
-  try {
-    localStorage.setItem(
-      "theme",
-      root.classList.contains("dark") ? "dark" : "light",
-    );
-  } catch {
-    /* Storage is optional. */
-  }
-};
+setupTheme();
 function setupProjectList() {
   const grid = find("#project-list");
   const cards = Array.from(grid.children);
@@ -229,7 +211,8 @@ form.addEventListener("submit", async (event) => {
   // Allow for slow provider connections without retrying a potentially delivered POST.
   const timeout = setTimeout(() => controller.abort(), 45000);
   const delayNotice = setTimeout(() => {
-    statusBox.textContent = "Still waiting for FormSubmit. Please keep this page open.";
+    statusBox.textContent =
+      "Still waiting for FormSubmit. Please keep this page open.";
   }, 8000);
   submit.disabled = true;
   fields.forEach((field) => (field.readOnly = true));
@@ -290,7 +273,12 @@ function setupStudies() {
     nav.scrollIntoView({ block: "start", behavior: "instant" });
   }
   show(choices[0]);
-  if (location.hash.startsWith("#case-")) followHash();
+  if (location.hash.startsWith("#case-")) {
+    followHash();
+    window.addEventListener("load", () => requestAnimationFrame(followHash), {
+      once: true,
+    });
+  }
   window.addEventListener("hashchange", followHash);
   for (const link of document.querySelectorAll(".study-nav a, .study-link")) {
     link.addEventListener("click", (event) => {
@@ -309,3 +297,4 @@ function setupStudies() {
   }
 }
 setupStudies();
+root.classList.add("ready");

@@ -1,139 +1,128 @@
-import artwork from "./engine.svg?raw";
+// Animate entire plates and their highlights instead of repainting individual
+// paths, dashes and LEDs on every frame.
+function assemble(svg) {
+  svg
+    .getAnimations({ subtree: true })
+    .forEach((animation) => animation.cancel());
+  svg.querySelectorAll(".layer").forEach((layer, i) => {
+    const side = 1 - i;
+    layer.animate(
+      [
+        {
+          transform: `translate(${side * 72}px, ${-side * 87}px) rotate(${side * 15}deg) scale(.72)`,
+          opacity: 0.55,
+        },
+        {
+          transform: `translate(0, ${side * 24}px) rotate(0deg) scale(1.01)`,
+          opacity: 1,
+          offset: 0.56,
+        },
+        { transform: "none", opacity: 1 },
+      ],
+      {
+        duration: 1220,
+        delay: i * 115,
+        fill: "backwards",
+        easing: "cubic-bezier(.25,.7,.32,1)",
+      },
+    );
+  });
+  svg
+    .querySelector(".circuit")
+    .animate(
+      { opacity: [0.12, 0.9, 0.48] },
+      { duration: 1450, easing: "ease-out" },
+    );
+  svg
+    .querySelector(".glow")
+    .animate(
+      { opacity: [0, 1, 0.45, 1] },
+      { duration: 1120, delay: 210, fill: "backwards" },
+    );
+  svg
+    .querySelector(".code-mark")
+    .animate(
+      { opacity: [0, 1] },
+      { duration: 410, delay: 630, fill: "backwards" },
+    );
+}
 
 export function setupMotion() {
   const scene = document.querySelector(".machine");
+  if (!scene || !Element.prototype.animate || !window.IntersectionObserver)
+    return;
   const replay = scene.querySelector(".replay");
-  const preference = matchMedia("(prefers-reduced-motion: reduce)");
-  if (!Element.prototype.animate || !window.IntersectionObserver) return;
-  // Only the bundled local SVG is parsed here.
-  const svg = new DOMParser().parseFromString(
-    artwork,
-    "image/svg+xml",
-  ).documentElement;
-  if (svg.localName !== "svg") return;
-  scene.prepend(svg);
-  const layers = [...svg.querySelectorAll(".layer")];
-  const arcs = [];
-  // Follow the projected bevel of each plate with a moving edge highlight.
-  layers.forEach((layer, i) => {
-    const edge = document.createElementNS(svg.namespaceURI, "use");
-    edge.setAttribute("href", "#plate");
-    edge.setAttribute("fill", "none");
-    edge.setAttribute("stroke", i === 1 ? "white" : "#ff1227");
-    edge.setAttribute("stroke-width", "3");
-    edge.setAttribute("stroke-dasharray", "124 890");
-    edge.setAttribute("opacity", "0");
-    layer.firstElementChild.append(edge);
-    arcs.push(edge);
-  });
-  function play() {
-    if (preference.matches) return;
-    svg.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-    layers.forEach((layer, i) => {
-      const side = 1 - i;
-      layer.animate(
-        [
-          {
-            transform:
-              "translate(" +
-              side * 130 +
-              "px," +
-              -side * 80 +
-              "px) scale(.36) rotate(" +
-              side * 32 +
-              "deg)",
-            opacity: 0,
-          },
-          {
-            transform:
-              "translate(0px," + -side * 82 + "px) scale(.91) rotate(0deg)",
-            opacity: 1,
-            offset: 0.38,
-          },
-          {
-            transform: "translate(0px," + side * 18 + "px) scale(1.02)",
-            offset: 0.76,
-          },
-          { transform: "none", opacity: 1 },
-        ],
-        {
-          duration: 1620,
-          delay: i * 155,
-          fill: "backwards",
-          easing: "cubic-bezier(.25,.7,.32,1)",
-        },
-      );
-      arcs[i].animate(
-        { strokeDashoffset: [0, -1014], opacity: [0, 1, 1, 0] },
-        { duration: 1550, delay: 930 + i * 190 },
-      );
-    });
-    svg
-      .querySelectorAll(".trace")
-      .forEach((line) =>
-        line.animate(
-          {
-            strokeDasharray: ["0 850", "850 0"],
-            stroke: ["#ff1227", "#ff1227", "#8d9297"],
-            strokeWidth: [3, 2, 0.8],
-          },
-          { duration: 2100, easing: "ease-out" },
-        ),
-      );
-    svg
-      .querySelectorAll("circle")
-      .forEach((node, i) =>
-        node.animate(
-          { r: ["2px", "8px", "3px"], fill: ["#ff1227", "#ffffff", "#ff1227"] },
-          { delay: 1400 + i * 85, duration: 710 },
-        ),
-      );
-    svg
-      .querySelectorAll(
-        ".lid path[stroke-linecap], .lid g[stroke-linecap] path",
-      )
-      .forEach((path) =>
-        path.animate(
-          { strokeDasharray: ["0 180", "180 0"] },
-          { delay: 1040, duration: 780, fill: "backwards" },
-        ),
-      );
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const desktop = matchMedia("(min-width: 800px)");
+  let svg;
+  let loading = false;
+  let frame;
+
+  async function play() {
+    if (reduced.matches || loading) return;
+    observer.disconnect();
+    if (!svg) {
+      // Keep the WebP visible until the local module is ready. On small
+      // screens and metered connections this load requires an explicit tap.
+      loading = true;
+      try {
+        const { default: markup } = await import("./engine.svg?raw");
+        if (reduced.matches) return;
+        svg = new DOMParser().parseFromString(
+          markup,
+          "image/svg+xml",
+        ).documentElement;
+        scene.prepend(svg);
+      } catch {
+        // A missing chunk (for example after a redeploy) leaves a usable poster.
+        replay.hidden = true;
+        return;
+      } finally {
+        loading = false;
+      }
+    }
+    assemble(svg);
   }
+
   function center() {
-    scene.style.setProperty("--dx", "0px");
-    scene.style.setProperty("--dy", "0px");
+    cancelAnimationFrame(frame);
+    scene.style.removeProperty("--dx");
+    scene.style.removeProperty("--dy");
   }
+
   scene.addEventListener("pointermove", (event) => {
-    if (preference.matches || event.pointerType !== "mouse") return;
-    const box = scene.getBoundingClientRect();
-    scene.style.setProperty(
-      "--dx",
-      ((event.clientX - box.left) / box.width - 0.5) * 42 + "px",
-    );
-    scene.style.setProperty(
-      "--dy",
-      ((event.clientY - box.top) / box.height - 0.5) * 38 + "px",
-    );
+    if (!svg || event.pointerType !== "mouse") return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const box = scene.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width - 0.5;
+      const y = (event.clientY - box.top) / box.height - 0.5;
+      scene.style.setProperty("--dx", x * 42 + "px");
+      scene.style.setProperty("--dy", y * 38 + "px");
+    });
   });
   scene.addEventListener("pointerleave", center);
-  replay.onclick = play;
+  replay.addEventListener("click", play);
+
   const observer = new IntersectionObserver(
-    (entries) => {
-      if (entries[0].isIntersecting) {
-        play();
-        observer.disconnect();
-      }
+    ([entry]) => {
+      if (entry.intersectionRatio >= 0.32 && desktop.matches) play();
     },
     { threshold: 0.32 },
   );
+
   function sync() {
-    replay.hidden = preference.matches;
+    replay.hidden = reduced.matches;
     observer.disconnect();
     center();
-    if (preference.matches)
-      svg.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-    else observer.observe(scene);
+    if (reduced.matches) {
+      svg?.remove();
+      svg = undefined;
+    } else if (desktop.matches && !navigator.connection?.saveData && !svg) {
+      observer.observe(scene);
+    }
   }
-  preference.addEventListener("change", sync);
+  reduced.addEventListener("change", sync);
+  desktop.addEventListener("change", sync);
   sync();
 }

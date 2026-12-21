@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  viewBox="0 0 300 150"
+  stroke="white"
+  fill="none"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  stroke-width="2.4"
+>
+  <path
+    d="M80 105H61V52Q61 46 68 46H183V105H114M183 59H211L236 84V105H225M191 66H207L223 83H191Z M183 105H193 M73 46V34H169V46M90 35V46M146 35V46"
+  />
+  <circle cx="97" cy="105" r="15" />
+  <circle cx="209" cy="105" r="15" />
+  <path
+    class="signal"
+    d="M125 65L110 78L125 91M143 65L158 78L143 91M138 61L130 95 M27 67H52M38 79H52M240 92H269"
+  />
+</svg>

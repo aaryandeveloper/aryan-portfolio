@@ -1,0 +1,287 @@
+[
+  {
+    "slug": "me-and-my-van",
+    "name": "Me and My Van",
+    "category": "Home repair",
+    "intro": "A home repair site for Toronto and Mississauga where homeowners can explore services, ask a question and request a quote.",
+    "role": "Designer and developer",
+    "sections": [
+      {
+        "heading": "A quote or an appointment?",
+        "text": "Someone planning a renovation may need an estimate first. Someone with a small repair may be ready to book. I designed the homepage around these two choices and built the layouts as a custom WordPress theme in PHP."
+      },
+      {
+        "heading": "Connecting the site to Jobber",
+        "text": "I connected WordPress to Jobber through its API and set up an AI chat assistant. A homeowner who is unsure whether a repair is covered can ask about it while looking through the service pages."
+      }
+    ],
+    "tags": ["WordPress", "PHP", "Custom theme", "Jobber API", "AI chat"],
+    "url": "https://meandmyvan.com/",
+    "summary": "I designed and built this home repair website from scratch. I developed a custom WordPress theme in PHP, integrated the Jobber API and set up automated AI chat for visitors.",
+    "categories": "wp api ai",
+    "study": "case-van"
+  },
+  {
+    "slug": "express-rooter-toronto",
+    "name": "Express Rooter Toronto",
+    "category": "Plumbing",
+    "intro": "A plumbing website that gives Greater Toronto homeowners a choice between calling a plumber and scheduling service online.",
+    "role": "Designer and developer",
+    "sections": [
+      {
+        "heading": "Booking from the homepage",
+        "text": "I kept the phone number and booking options near the top of the page. The online form starts with the type of plumbing issue, so visitors can describe the job before choosing an appointment."
+      },
+      {
+        "heading": "Plumbing questions and scheduling",
+        "text": "I built the custom WordPress theme in PHP and connected it to Jobber through its API. I also added automated chat to answer questions from visitors who want to understand a service before booking it."
+      }
+    ],
+    "tags": ["WordPress", "PHP", "Custom theme", "Jobber API", "AI chat"],
+    "url": "https://expressrootertoronto.com/",
+    "summary": "I handled the full design and development of this plumbing website. I built the custom theme in PHP, connected WordPress to Jobber through its API and implemented AI-powered chat automation.",
+    "categories": "wp api ai"
+  },
+  {
+    "slug": "casalatam24",
+    "name": "CasaLatam24",
+    "category": "Real estate",
+    "intro": "A multilingual property platform for Latin America and the Caribbean. I designed the site and worked with the team on its Laravel and Botble CMS implementation.",
+    "role": "Site designer and team developer",
+    "sections": [
+      {
+        "heading": "Moving beyond spreadsheets",
+        "text": "Our first importer relied on CSV files for properties, agents and agencies. The client found the preparation too time-consuming. We built a scraper that saves JSON files in a folder on the site, where the Botble importer reads them directly."
+      },
+      {
+        "heading": "Translating property descriptions",
+        "text": "We connected OpenAI and other translation APIs to produce multilingual descriptions from the listing text. The public site introduces the platform to agencies and offers a preview of how their properties will appear."
+      }
+    ],
+    "tags": [
+      "Laravel",
+      "Botble CMS",
+      "OpenAI",
+      "Translation APIs",
+      "Web scraping",
+      "JSON"
+    ],
+    "url": "https://casalatam24.com/",
+    "summary": "I designed the site and helped build it with Laravel and Botble CMS. Our team replaced CSV imports with a scraper that saves property, agent and agency records as JSON. We used OpenAI and other APIs for translations.",
+    "categories": "laravel api ai",
+    "study": "case-casa"
+  },
+  {
+    "slug": "wheelfront-marketplace",
+    "name": "WheelFront Marketplace",
+    "category": "E-COMMERCE",
+    "intro": "An automotive marketplace where drivers can narrow down aftermarket wheels and parts from multiple suppliers.",
+    "sections": [
+      {
+        "heading": "Searching across suppliers",
+        "text": "WooCommerce brings inventory from multiple vendors into one catalog. Product filters help shoppers narrow the selection, while the REST API keeps availability in sync as suppliers update their stock."
+      },
+      {
+        "heading": "Music for the artist portal",
+        "text": "Wheel Front also has an artist portal with a different content requirement. I integrated the Spotify API to add songs to the portal, giving artists a place to feature their music."
+      }
+    ],
+    "tags": ["WooCommerce", "PHP", "Multi-Vendor", "REST API", "Spotify API"],
+    "url": "https://wheelfront.com/",
+    "summary": "A high-performance automotive parts marketplace built on WooCommerce with multi-vendor support, advanced product filtering, and real-time inventory sync across 500+ suppliers.",
+    "categories": "wp woo api",
+    "height": 685,
+    "cropHero": true
+  },
+  {
+    "slug": "net-profit-marketing",
+    "name": "Net Profit Marketing",
+    "category": "Digital marketing",
+    "intro": "An agency site for businesses planning a website launch, a migration or a technical SEO project.",
+    "sections": [
+      {
+        "heading": "Choosing a service",
+        "text": "The site groups the agency’s work into search optimization, development and analytics. A business preparing to move its website can explore migration services, while a team investigating search traffic can start with technical SEO."
+      },
+      {
+        "heading": "From reading to a consultation",
+        "text": "The agency shares practical material through its blog and introduces its team on the About page. The main navigation keeps consultation booking within reach for visitors who are ready to discuss a particular project."
+      }
+    ],
+    "tags": ["SEO", "Web development", "Analytics"],
+    "url": "https://www.netprofitmarketing.com/",
+    "summary": "An agency website where businesses can explore search engine optimization, web development and analytics services.",
+    "categories": "wp"
+  },
+  {
+    "slug": "vital-flow-infusions",
+    "name": "Vital Flow Infusions",
+    "category": "Health & wellness",
+    "intro": "A Sioux Falls wellness site where visitors can compare IV hydration services, injections and monthly memberships.",
+    "sections": [
+      {
+        "heading": "Planning a first visit",
+        "text": "The service pages introduce the available options and explain what happens during an appointment. Someone visiting for the first time can read about the process before deciding which questions to bring to the team."
+      },
+      {
+        "heading": "Exploring monthly memberships",
+        "text": "Visitors interested in regular appointments can review the monthly membership options alongside individual services. The WordPress site brings both types of information together so people can compare them in one place."
+      }
+    ],
+    "tags": ["WordPress", "Memberships", "API", "MySQL"],
+    "url": "https://vitalflowinfusions.com/",
+    "summary": "A wellness website for exploring IV hydration, injections and monthly memberships in Sioux Falls. Visitors can compare services and learn what to expect at an appointment.",
+    "categories": "wp api",
+    "height": 688
+  },
+  {
+    "slug": "socialrea",
+    "name": "SocialREA",
+    "category": "PROPTECH",
+    "intro": "A Gold Coast real estate site that pairs current listings with local agents and a record of past sales.",
+    "sections": [
+      {
+        "heading": "For sale and sold",
+        "text": "The main navigation separates available homes from completed sales. A buyer can look for a current listing, while a homeowner considering a sale can see examples of properties the agency has handled nearby."
+      },
+      {
+        "heading": "Sharing a property",
+        "text": "The WordPress site uses an MLS feed to keep listings current. Each property has its own shareable page, so a buyer can send a particular home to someone else and follow up with the agency."
+      }
+    ],
+    "tags": ["WordPress", "MLS API", "Social", "SEO"],
+    "url": "https://socialrea.com.au/",
+    "summary": "Social-first real estate platform merging property listings with community engagement. Features live MLS sync, agent profiles, and social sharing with SEO-optimized listing pages.",
+    "categories": "wp api"
+  },
+  {
+    "slug": "the-apartment-network",
+    "name": "The Apartment Network",
+    "category": "REAL ESTATE",
+    "intro": "A serviced apartment search site for business travelers, relocation teams and people arranging temporary housing.",
+    "sections": [
+      {
+        "heading": "Finding a stay that fits",
+        "text": "The search starts with destination, apartment size and dates. Separate pages for relocation and business travel help visitors explore options for a short assignment or a longer move before sending an inquiry."
+      },
+      {
+        "heading": "Search and property content",
+        "text": "The site uses headless WordPress for property content and a Next.js front end connected through GraphQL. Algolia powers the search experience, and virtual tours give visitors another way to look around an apartment before traveling."
+      }
+    ],
+    "tags": ["Headless WP", "GraphQL", "Next.js", "Algolia"],
+    "url": "https://theapartmentnetwork.com/",
+    "summary": "Premium apartment search and listing platform with AI-assisted property matching, virtual tour integration, and landlord-tenant communication hub built on headless WordPress.",
+    "categories": "wp api ai"
+  },
+  {
+    "slug": "paradigm-futures",
+    "name": "Paradigm Futures",
+    "category": "FINTECH",
+    "intro": "A commodity brokerage site that brings market charts, scheduled reports and trading education together.",
+    "sections": [
+      {
+        "heading": "Market data at a glance",
+        "text": "Visitors can start with an overview of futures markets and open individual categories such as grains or energy. Custom charts display the changing data, with WebSockets carrying updates to the front end."
+      },
+      {
+        "heading": "Putting the numbers in context",
+        "text": "Alongside the charts, WordPress pages cover commodity trading and hedging. A report calendar gives readers a place to check upcoming releases, and the education section explains the concepts behind the market updates."
+      }
+    ],
+    "tags": ["WordPress", "WebSockets", "Charts", "API"],
+    "url": "https://paradigmfutures.net/",
+    "summary": "Futures trading platform with real-time market data visualization, custom charting tools, and institutional-grade execution infrastructure paired with a content-rich WordPress front-end.",
+    "categories": "wp api"
+  },
+  {
+    "slug": "kosher-supplements",
+    "name": "Kosher Supplements",
+    "category": "HEALTH",
+    "intro": "A WooCommerce store where shoppers can browse kosher vitamins and supplements by brand, category or product name.",
+    "sections": [
+      {
+        "heading": "Finding a specific supplement",
+        "text": "Shoppers who know a product name can start with search and its suggested matches. Someone comparing options can browse categories and brands, then review ingredients and certification details on individual product pages."
+      },
+      {
+        "heading": "Keeping product information consistent",
+        "text": "Custom fields in WordPress give the catalog a consistent place for ingredient and certification information. WooCommerce manages the store, including subscription bundles for shoppers who want to reorder products regularly."
+      }
+    ],
+    "tags": ["WooCommerce", "Subscriptions", "ACF", "PHP"],
+    "url": "https://koshersupplements.com/",
+    "summary": "Niche e-commerce platform for certified kosher health supplements with ingredient transparency tools, subscription bundles, and strict compliance metadata across 300+ SKUs.",
+    "categories": "wp woo"
+  },
+  {
+    "slug": "red-tree-real-estate",
+    "name": "Red Tree Real Estate",
+    "category": "Real estate",
+    "intro": "A Greater Boston property website with separate search paths for buying, renting and finding off-campus housing.",
+    "sections": [
+      {
+        "heading": "Starting with a neighborhood",
+        "text": "The homepage lets buyers and renters choose the type of search they need and enter a location. Featured listings give visitors a starting point even if they have yet to settle on a neighborhood."
+      },
+      {
+        "heading": "A dedicated route for students",
+        "text": "Off-campus housing has its own place in the navigation alongside sales and rentals. Students can go directly to that section, while other visitors can explore local listings, seller services and information about the agency."
+      }
+    ],
+    "tags": ["Property search", "Boston", "Listings"],
+    "url": "https://redtreeboston.com/",
+    "summary": "A Boston real estate website with neighborhood searches, featured listings and tools for finding homes to buy or rent.",
+    "categories": "wp"
+  },
+  {
+    "slug": "anthony-standifer",
+    "name": "Anthony Standifer",
+    "category": "Personal brand",
+    "intro": "A personal website introducing Anthony Standifer’s work in beauty manufacturing and his advisory services for brand founders.",
+    "sections": [
+      {
+        "heading": "Introducing a manufacturing advisor",
+        "text": "The homepage opens with Anthony’s manufacturing background and the founders he works with. The About page gives readers room to explore that experience before deciding whether his advice fits the stage of their business."
+      },
+      {
+        "heading": "Listening before getting in touch",
+        "text": "Founders can explore the podcast to get a sense of Anthony’s perspective. The site also separates general contact from advisory inquiries, so a visitor with a specific business question can go straight to the relevant page."
+      }
+    ],
+    "tags": ["Beauty manufacturing", "Founder advisory"],
+    "url": "https://anthonystandifer.com/",
+    "summary": "A personal website for Anthony Standifer, introducing his work in beauty manufacturing and his advisory services for founders building beauty brands.",
+    "categories": "wp"
+  },
+  {
+    "slug": "peacock-parc",
+    "name": "Peacock Parc",
+    "category": "Hospitality",
+    "intro": "A mountain cabin rental site for groups planning a gathering, retreat or celebration near Helen, Georgia.",
+    "role": "Designer and developer",
+    "sections": [
+      {
+        "heading": "Turning HTML into WordPress pages",
+        "text": "I designed and built the full site in HTML first. I then converted those layouts into a custom WordPress theme, carrying the photography and page structure across the cabin, event and local activity pages."
+      },
+      {
+        "heading": "Reservations, gift cards and guest chat",
+        "text": "I added the Hospitable booking widget so guests can check availability and start a reservation. I also connected the Gift Up! API for gift cards and integrated HostBuddy to answer questions from prospective guests."
+      }
+    ],
+    "tags": [
+      "HTML",
+      "Custom theme",
+      "WordPress",
+      "Custom development",
+      "Hospitable widget",
+      "Gift Up! API",
+      "HostBuddy"
+    ],
+    "url": "https://peacockparc.com/",
+    "summary": "I designed the cabin rental site in HTML, then converted it into WordPress pages with a custom theme. I integrated Hospitable for bookings, Gift Up! for gift cards and HostBuddy for guest chat.",
+    "categories": "wp api ai",
+    "study": "case-parc"
+  }
+]

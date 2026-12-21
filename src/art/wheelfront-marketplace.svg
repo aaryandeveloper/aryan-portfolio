@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  viewBox="0 0 300 150"
+  stroke="white"
+  fill="none"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  stroke-width="2.4"
+>
+  <path
+    d="M150 21a54 54 0 1 0 .01 0M150 34a41 41 0 1 0 .01 0M150 65a10 10 0 1 0 .01 0M49 58H83M62 92H85M213 58H234M214 92H249"
+  />
+  <path
+    transform="rotate(0 150 75)"
+    d="M145 66L139 35M155 66L161 35"
+  />
+  <path
+    transform="rotate(72 150 75)"
+    d="M145 66L139 35M155 66L161 35"
+  />
+  <path
+    transform="rotate(144 150 75)"
+    d="M145 66L139 35M155 66L161 35"
+  />
+  <path
+    transform="rotate(216 150 75)"
+    d="M145 66L139 35M155 66L161 35"
+  />
+  <path
+    transform="rotate(288 150 75)"
+    d="M145 66L139 35M155 66L161 35"
+  />
+  <path
+    class="signal"
+    d="M30 75H81M219 75H270M150 27A48 48 0 0 1 198 75M150 123A48 48 0 0 1 102 75"
+  />
+</svg>

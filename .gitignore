@@ -39,3 +39,6 @@ desktop.ini
 
 # Legacy file
 aryan_bhatt_portfolio.html
+
+# Static project entries generated from src/projects.json by Vite
+/projects/
