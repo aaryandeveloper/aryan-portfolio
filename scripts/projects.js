@@ -27,7 +27,7 @@ function preview(p, detail) {
     : "(min-width: 1050px) min(35vw, 464px), (min-width: 720px) 36vw, 88vw";
   return `<span class="screen${p.cropHero ? " hero-crop" : ""}" style="view-transition-name:shot-${p.slug}">
  <span class="address" aria-hidden="true"><i></i>${domain(p)} <b>${detail ? icon : "→"}</b></span>
- <span class="viewport"><img src="${root}800.webp" srcset="${root}480.webp 480w, ${root}800.webp 800w, ${root}1440.webp 1440w" sizes="${sizes}" width="1440" height="${p.height || 900}" alt="${escape(p.name)} homepage" ${detail ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'} /></span></span>`;
+ <span class="viewport"><img src="${root}800.webp" srcset="${root}480.webp 480w, ${root}800.webp 800w, ${root}1440.webp 1440w" sizes="${sizes}" width="1440" height="${p.height || 900}" alt="${escape(p.name)} homepage" ${detail ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'} /></span></span>`;
 }
 function card(p, i) {
   const name = escape(p.name);

@@ -215,6 +215,19 @@
 html:has(dialog[open]) {
   overflow: hidden;
 }
+@media (max-width: 939px) {
+  .stage {
+    perspective: none;
+  }
+  .stage:before {
+    mask-image: none;
+    inset: -0.9rem;
+    opacity: 0.25;
+  }
+  .expand {
+    box-shadow: none;
+  }
+}
 @media (max-width: 555px) {
   .detail header nav {
     gap: 0.4rem;
@@ -286,8 +299,19 @@ html:has(dialog[open]) {
       opacity: 0.5;
     }
   }
+  /* Keep the large screenshot on a flat layer on narrow screens. */
+  @keyframes settle-preview {
+    from {
+      transform: translateY(14px);
+    }
+  }
   .stage {
-    animation: dock 1s cubic-bezier(0.15, 0.83, 0.2, 1);
+    animation: settle-preview 0.6s cubic-bezier(0.15, 0.83, 0.2, 1);
+  }
+  @media (min-width: 940px) {
+    .stage {
+      animation: dock 1s cubic-bezier(0.15, 0.83, 0.2, 1);
+    }
   }
   .work-label::before,
   .stage:after {
@@ -302,8 +326,10 @@ html:has(dialog[open]) {
   .back span {
     transition: transform 0.5s cubic-bezier(0.15, 0.83, 0.2, 1);
   }
-  .expand:is(:hover, :focus-visible) {
-    transform: translateY(-0.4rem) rotateX(1.5deg);
+  @media (hover: hover) {
+    .expand:is(:hover, :focus-visible) {
+      transform: translateY(-0.4rem) rotateX(1.5deg);
+    }
   }
   .siblings a:first-child:hover span,
   .back:hover span {
@@ -323,11 +349,11 @@ html:has(dialog[open]) {
     animation: line-in 0.6s ease-out;
     transform-origin: left;
   }
-  .overview.seen .drawing path {
+  .overview .drawing.tracing path {
     stroke-dasharray: 900;
     animation: ink 1.7s ease-out both;
   }
-  .overview.seen .drawing .signal {
+  .overview .drawing.tracing .signal {
     animation-delay: 0.22s;
   }
   .detail dialog[open] {

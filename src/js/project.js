@@ -47,7 +47,9 @@ if (
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("seen");
+          entry.target.classList.add(
+            entry.target.matches(".drawing") ? "tracing" : "seen",
+          );
           observer.unobserve(entry.target);
         }
       }
@@ -55,6 +57,6 @@ if (
     { threshold: 0.15 },
   );
   document
-    .querySelectorAll(".chapter,.overview,.siblings")
+    .querySelectorAll(".chapter,.drawing,.siblings")
     .forEach((el) => observer.observe(el));
 }
